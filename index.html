@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hidden Objects Dinosaur Stead · Jungle Seek &amp; Find</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Serif 4', Georgia, serif;
+            background: #0f1f14;
+            background-image:
+                radial-gradient(ellipse 120% 70% at 50% -10%, rgba(56, 120, 72, 0.45), transparent 50%),
+                radial-gradient(ellipse 80% 50% at 0% 100%, rgba(30, 70, 45, 0.6), transparent 45%),
+                radial-gradient(ellipse 70% 40% at 100% 60%, rgba(180, 140, 50, 0.12), transparent 40%),
+                linear-gradient(175deg, #0a1610 0%, #142818 35%, #0f1f14 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            position: relative;
+            overflow-x: hidden;
+            color: #d8e5d4;
+        }
+
+        .canopy {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                radial-gradient(ellipse 100% 35% at 50% 0%, rgba(20, 50, 30, 0.85) 0%, transparent 70%),
+                repeating-linear-gradient(
+                    -12deg,
+                    transparent,
+                    transparent 40px,
+                    rgba(0, 0, 0, 0.03) 40px,
+                    rgba(0, 0, 0, 0.03) 41px
+                );
+        }
+
+        .fern-line {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 22%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.12;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24'%3E%3Cpath fill='%234a8c5c' d='M0 24h120V18c-20-4-40 2-60-2S20 14 0 18v6z'/%3E%3C/svg%3E");
+            background-size: 180px 36px;
+            background-repeat: repeat-x;
+            background-position: bottom;
+            mask-image: linear-gradient(to top, black, transparent);
+        }
+
+        .container {
+            background: linear-gradient(165deg, rgba(28, 52, 38, 0.92) 0%, rgba(14, 32, 22, 0.96) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 24px;
+            border: 1px solid rgba(90, 160, 100, 0.28);
+            box-shadow:
+                0 0 0 1px rgba(255, 220, 150, 0.06) inset,
+                0 24px 56px rgba(0, 0, 0, 0.5),
+                0 0 60px rgba(56, 120, 72, 0.15);
+            max-width: 600px;
+            width: 100%;
+            padding: 42px 36px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .game-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            line-height: 1;
+            background: linear-gradient(145deg, rgba(74, 140, 92, 0.35) 0%, rgba(40, 85, 55, 0.5) 100%);
+            border: 2px solid rgba(200, 170, 80, 0.35);
+            border-radius: 22px;
+            box-shadow: 0 10px 32px rgba(0, 0, 0, 0.4), 0 0 20px rgba(200, 170, 80, 0.1);
+        }
+
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.95rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+            line-height: 1.15;
+            color: #f2f7ef;
+        }
+
+        h1 .accent {
+            background: linear-gradient(100deg, #e8c547 0%, #7cb87a 50%, #a8d4a0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            color: #8fb89a;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .badges {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .badge {
+            background: rgba(56, 100, 68, 0.35);
+            border: 1px solid rgba(120, 180, 130, 0.35);
+            color: #b8d4bc;
+            padding: 7px 12px;
+            border-radius: 999px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .description {
+            text-align: left;
+            color: #a8c4ae;
+            line-height: 1.8;
+            font-size: 0.97rem;
+            margin-bottom: 22px;
+        }
+
+        .description strong {
+            color: #e8f0e4;
+            font-weight: 600;
+        }
+
+        .how-box {
+            text-align: left;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 16px;
+            border: 1px solid rgba(200, 170, 80, 0.22);
+            padding: 18px 20px;
+            margin-bottom: 22px;
+        }
+
+        .how-box h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #e8c547;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .how-box ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .how-box li {
+            color: #a8c4ae;
+            padding: 5px 0 5px 24px;
+            position: relative;
+            font-size: 0.93rem;
+            line-height: 1.5;
+        }
+
+        .how-box li::before {
+            content: "◆";
+            position: absolute;
+            left: 0;
+            color: #5a9c6a;
+            font-size: 0.55rem;
+            top: 0.65em;
+        }
+
+        .features {
+            text-align: left;
+            margin-bottom: 28px;
+        }
+
+        .features h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #9dcca8;
+            letter-spacing: 0.03em;
+            margin-bottom: 12px;
+        }
+
+        .features ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .features li {
+            color: #a8c4ae;
+            padding: 7px 0 7px 28px;
+            position: relative;
+            font-size: 0.94rem;
+            line-height: 1.58;
+        }
+
+        .features li::before {
+            content: "✦";
+            position: absolute;
+            left: 0;
+            color: #c9a227;
+            font-size: 0.7em;
+            top: 10px;
+        }
+
+        .app-store-button {
+            display: inline-block;
+            background: linear-gradient(145deg, #3d7a4a 0%, #2a5c36 100%);
+            color: #fff;
+            padding: 15px 36px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 0.98rem;
+            font-weight: 800;
+            font-family: 'Outfit', sans-serif;
+            letter-spacing: 0.02em;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: 1px solid rgba(200, 220, 180, 0.2);
+            box-shadow: 0 8px 24px rgba(34, 90, 48, 0.45);
+        }
+
+        .app-store-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(34, 90, 48, 0.55);
+            color: #fff;
+        }
+
+        .footer {
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(90, 140, 100, 0.22);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.84rem;
+            color: #6a8f74;
+            font-weight: 600;
+        }
+
+        .footer a {
+            color: #9dcca8;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+            color: #b8e0c0;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.62rem; }
+            .container { padding: 30px 20px; }
+            .game-icon { width: 88px; height: 88px; font-size: 42px; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="canopy" aria-hidden="true"></div>
+    <div class="fern-line" aria-hidden="true"></div>
+
+    <div class="container">
+        <div class="game-icon" role="img" aria-label="Prehistoric jungle adventure">🦕</div>
+        <h1><span class="accent">Hidden Objects Dinosaur Stead</span></h1>
+        <p class="subtitle">Jungle Seek &amp; Find Adventure</p>
+
+        <div class="badges">
+            <span class="badge">Free</span>
+            <span class="badge">Puzzle</span>
+            <span class="badge">iPhone &amp; iPad</span>
+            <span class="badge">4+</span>
+        </div>
+
+        <div class="description">
+            <p>Step into a <strong>lush prehistoric jungle</strong> where every scene is packed with detail and mystery. <strong>Hidden Objects Dinosaur Stead</strong> is a hidden-object adventure built around dinosaurs, exploration, and careful observation. Wander through richly drawn environments, spot cleverly tucked-away items, and race the clock to clear each stage.</p>
+            <p style="margin-top: 14px;">Your goal is straightforward: <strong>find every listed object</strong> before time runs out, <strong>earn stars</strong> for a sharp eye, and <strong>unlock new jungle and dinosaur-themed levels</strong> as you improve. The pace is calm enough to enjoy the art, yet the timer keeps each round focused and rewarding.</p>
+        </div>
+
+        <div class="how-box">
+            <h3>How to play</h3>
+            <ul>
+                <li>Study each jungle scene and note what you are looking for.</li>
+                <li>Tap hidden objects before the timer reaches zero.</li>
+                <li>Collect stars based on how well you perform.</li>
+                <li>Open new prehistoric environments as you progress.</li>
+            </ul>
+        </div>
+
+        <div class="features">
+            <h3>What makes it stand out</h3>
+            <ul>
+                <li><strong>Jungle and dinosaur artwork</strong> with a cohesive prehistoric mood.</li>
+                <li><strong>Star-rated levels</strong> that grow more demanding over time.</li>
+                <li><strong>Timer-based rounds</strong> that reward focus and speed.</li>
+                <li><strong>Simple tap controls</strong> suited to phones and tablets.</li>
+                <li><strong>Atmospheric sound and visuals</strong> for a relaxed puzzle session.</li>
+                <li>Ideal for anyone who enjoys <strong>hidden-object games</strong>, puzzles, and light exploration.</li>
+            </ul>
+        </div>
+
+        <a href="https://apps.apple.com/us/app/hidden-objects-dinosaur-stead/id1040076483?uo=4" class="app-store-button" target="_blank" rel="noopener noreferrer">
+            Download on the App Store
+        </a>
+
+        <div class="footer">
+            <a href="privacy.html">Privacy Policy</a> · Hidden Objects Dinosaur Stead
+        </div>
+    </div>
+</body>
+
+</html>
